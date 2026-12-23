@@ -47,5 +47,10 @@ class Player(CircleShape):
         if keys[pygame.K_w]:
             self.move(dt)
 
+        # Key to quit game
+        if keys[pygame.K_LCTRL]:
+            print("Nobru")
+            pygame.quit()
+
 
     
