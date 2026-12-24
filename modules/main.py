@@ -1,4 +1,5 @@
 import pygame
+import sys
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_RADIUS
 from logger import log_state, log_event
 from player import Player
@@ -48,6 +49,15 @@ def main():
 
         # Player in center of screen
         updatable.update(dt)
+
+        # Looping para pegar as colisões dos asteroids com o player
+        for asteroid in asteroids:
+            # Se o player coledir com o asteroid, acionar o log event, imprimir game over e fechar o jogo 
+            if player.collides_with(asteroid) == True:
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
 
         # Looping to drawing player
         for sprite in drawable:
