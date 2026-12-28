@@ -1,5 +1,6 @@
 from circleshape import CircleShape
-from constants import PLAYER_RADIUS, PLAYER_TURN_SPEED, PLAYER_SPEED
+from constants import PLAYER_RADIUS, PLAYER_TURN_SPEED, PLAYER_SPEED, PLAYER_SHOOT_SPEED
+from shot import Shot
 import pygame
 
 class Player(CircleShape):
@@ -49,8 +50,20 @@ class Player(CircleShape):
 
         # Key to quit game
         if keys[pygame.K_LCTRL]:
-            print("Nobru")
+            print("Nobruzera")
             pygame.quit()
 
+        if keys[pygame.K_SPACE]:
+            self.shoot()
+
+    def shoot(self) -> None:
+        shot = Shot(self.position[0], self.position[1])
+        shot.velocity = pygame.Vector2(0, 1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
+
+#shot1 = Player(10, 15)
+#shot1.shoot()
+
+        
+        
 
     

@@ -5,6 +5,7 @@ from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -19,15 +20,17 @@ def main():
     clock = pygame.time.Clock()
     dt = 0.0
 
-    # Groups to update, draw and asteroids
+    # Groups to update, draw, asteroids and shots
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
-    # Pass Player, Asteroid and Asteroidfield class to groups
+    # Pass Player, Asteroid, Asteroidfield and Shots class to groups
     Player.containers = (updatable, drawable)
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable)
+    Shot.containers = (shots, updatable, drawable)
 
     asteroidfield = AsteroidField()
 
@@ -50,9 +53,9 @@ def main():
         # Player in center of screen
         updatable.update(dt)
 
-        # Looping para pegar as colisões dos asteroids com o player
+        # Loop to detect collisions between asteroids and the player
         for asteroid in asteroids:
-            # Se o player coledir com o asteroid, acionar o log event, imprimir game over e fechar o jogo 
+            # If player collisions with asteroid, active log event, print game over and quit game 
             if player.collides_with(asteroid) == True:
                 log_event("player_hit")
                 print("Game over!")
