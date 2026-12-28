@@ -55,6 +55,14 @@ def main():
 
         # Loop to detect collisions between asteroids and the player
         for asteroid in asteroids:
+            # Loop to detect collision between asteroids and the shoots
+            for shot in shots:
+                if asteroid.collides_with(shot) == True:
+                    log_event("asteroid_shot")
+                    asteroid.kill()
+                    shot.kill()
+
+
             # If player collisions with asteroid, active log event, print game over and quit game 
             if player.collides_with(asteroid) == True:
                 log_event("player_hit")
